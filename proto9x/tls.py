@@ -240,7 +240,7 @@ class Tls():
 
     def make_cert_verify(self):
         buf=self.handshake_hash.copy().digest()
-        s=sign(hexlify(buf).decode(), self.priv_key, prehashed=True)
+        s=sign(buf, self.priv_key, prehashed=True)
         b=DEREncoder().encode_signature(s[0], s[1])
         return self.with_neg_hdr(0x0f, b)
 
